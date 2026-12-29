@@ -55,10 +55,12 @@ nwx_python_module(${PROJECT_NAME} "cxx/src")
 ### Tests ###
 if(BUILD_TESTING)
     include(catch2_tests_from_dir)
+    # vibe_ints has its own build, see vibe_ints/CMakeLists.txt.
     catch2_tests_from_dir(
         "test_unit_${PROJECT_NAME}"
         "tests/cxx/unit/${PROJECT_NAME}"
         ${PROJECT_NAME} ${NWX_DEP_TARGET_libint2}
+        EXCLUDE_REGEX "/vibe_ints/"
         PRIVATE_INCLUDES "cxx/src"
     )
 
